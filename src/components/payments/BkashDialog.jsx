@@ -14,7 +14,7 @@ export default function BkashDialog({ isOpen, onClose, amount, onSuccess }) {
 
   const handleConfirm = () => {
     if (phoneNumber) {
-      onSuccess?.(); // Call onSuccess if provided
+      onSuccess?.();
       onClose();
     }
   };
@@ -24,7 +24,7 @@ export default function BkashDialog({ isOpen, onClose, amount, onSuccess }) {
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div className="bg-white w-full max-w-sm rounded-2xl overflow-hidden">
-        {/* Header */}
+        
         <div className="bg-[#E2136E] p-4 flex items-center justify-between">
           <div className="w-24 h-8 bg-white rounded-lg p-1">
             <img 
@@ -41,7 +41,7 @@ export default function BkashDialog({ isOpen, onClose, amount, onSuccess }) {
           </button>
         </div>
 
-        {/* Content */}
+        
         <div className="p-6">
           <div className="text-center mb-6">
             <div className="text-gray-600 mb-1">Metro Rail Ticket Purchase</div>

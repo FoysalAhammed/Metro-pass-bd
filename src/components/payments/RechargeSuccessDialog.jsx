@@ -29,7 +29,7 @@ export default function RechargeSuccessDialog({ isOpen, onClose, amount, cardNum
           onClick={(e) => e.stopPropagation()}
           className="bg-white w-full max-w-md rounded-3xl overflow-hidden"
         >
-          {/* Success Header */}
+          
           <div className="bg-primary/10 p-8 flex flex-col items-center relative">
             <button 
               onClick={onClose}
@@ -47,7 +47,7 @@ export default function RechargeSuccessDialog({ isOpen, onClose, amount, cardNum
             </p>
           </div>
 
-          {/* Transaction Details */}
+          
           <div className="p-6 space-y-4">
             <div className="space-y-3">
               {[
@@ -85,13 +85,13 @@ export default function RechargeSuccessDialog({ isOpen, onClose, amount, cardNum
               ))}
             </div>
 
-            {/* Transaction ID */}
+            
             <div className="bg-gray-50 rounded-xl p-4 text-center">
               <p className="text-sm text-gray-500 mb-1">Transaction ID</p>
               <p className="font-mono text-gray-900">TXN-{Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
             </div>
 
-            {/* Close Button */}
+            
             <motion.button
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}

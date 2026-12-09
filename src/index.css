@@ -19,18 +19,18 @@
     @apply focus:outline-none;
   }
 
-  /* Remove default focus styles */
+  
   * {
     -webkit-tap-highlight-color: transparent;
     @apply focus:outline-none;
   }
 
-  /* Remove default button styles */
+  
   button {
     @apply select-none;
   }
 
-  /* Custom focus styles only for keyboard navigation */
+  
   *:focus-visible {
     @apply outline-none ring-2 ring-primary/20 ring-offset-2;
   }
@@ -54,7 +54,7 @@
   }
 }
 
-/* Custom scrollbar */
+
 ::-webkit-scrollbar {
   @apply w-1.5;
 }
@@ -67,7 +67,7 @@
   @apply bg-primary/40 hover:bg-primary/60 rounded-full transition-colors;
 }
 
-/* Ensure proper viewport height and prevent overflow */
+
 html, body {
   @apply h-full overflow-x-hidden;
 }
@@ -76,20 +76,231 @@ html, body {
   @apply min-h-full flex flex-col;
 }
 
-/* Make main content take remaining space */
+
 main {
   @apply flex-1;
 }
 
-/* Smooth scrolling */
+
 html {
   scroll-behavior: smooth;
 }
 
-/* Remove outline for buttons and interactive elements */
+
 button:focus, 
 a:focus, 
 select:focus,
 input:focus {
   outline: none;
+}
+
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+
+
+.leaflet-container {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: #e9ede6;
+}
+
+.metro-map-label {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(46, 125, 50, 0.28) !important;
+  border-radius: 9999px !important;
+  padding: 1px 8px !important;
+  color: #1b5e20 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+  white-space: nowrap;
+}
+
+.leaflet-tooltip.metro-map-label::before {
+  display: none;
+}
+
+.metro-live-marker {
+  background: transparent;
+  border: 0;
+}
+
+.metro-station-marker {
+  background: transparent;
+  border: 0;
+}
+
+.metro-station-marker span {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 4px auto;
+  border-radius: 9999px;
+  background: #2e7d32;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+}
+
+.metro-station-marker.is-small span {
+  width: 9px;
+  height: 9px;
+  margin: 6.5px auto;
+  border-width: 2px;
+}
+
+.metro-station-marker.is-selected span {
+  width: 20px;
+  height: 20px;
+  margin: 1px auto;
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.28), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.metro-popup-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 3px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.metro-popup-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+}
+
+
+.metro-train-label {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.leaflet-tooltip.metro-train-label::before {
+  display: none;
+}
+
+.metro-train-tip {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+}
+
+.metro-live-pulse {
+  position: absolute;
+  inset: -7px;
+  border-radius: 9999px;
+  background: rgba(46, 125, 50, 0.28);
+  animation: metro-live-pulse 2.2s ease-out infinite;
+}
+
+.metro-live-dot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #2e7d32;
+  font-size: 14px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes metro-live-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.metro-popup {
+  min-width: 140px;
+}
+
+.metro-popup-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.metro-popup-sub {
+  margin: 2px 0 8px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.metro-popup a {
+  font-size: 11px;
+  font-weight: 600;
+  color: #2e7d32;
+  text-decoration: none;
 }

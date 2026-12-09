@@ -5,14 +5,14 @@ import { FaInfoCircle, FaSubway, FaClock, FaMapMarkedAlt, FaUsers, FaHistory, Fa
 export default function About() {
   return (
     <div className="relative bg-gradient-to-br from-green-50 via-white to-primary/5 min-h-screen py-16">
-      {/* Background Decorations */}
+      
       <div className="absolute inset-0 z-0">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary/10 to-transparent rounded-full translate-x-1/2 -translate-y-1/2 blur-3xl" />
         <div className="absolute bottom-0 left-0 w-[32rem] h-[32rem] bg-gradient-to-tl from-primary/10 to-transparent rounded-full -translate-x-1/2 translate-y-1/2 blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
+        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -23,15 +23,15 @@ export default function About() {
             <span className="text-primary font-semibold">About Metro Rail</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Experience Modern <span className="text-primary">Urban Transit</span>
+            A modern way to <span className="text-primary">travel in Dhaka</span>
           </h1>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Welcome to the future of transportation in Dhaka. Our metro system represents a significant
-            leap forward in public transit.
+            Dhaka Metro is a fast and comfortable way to move around the city. It is clean, safe and
+            runs on a fixed timetable.
           </p>
         </motion.div>
 
-        {/* Hero Section with Clock Image */}
+        
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -43,9 +43,8 @@ export default function About() {
                 Dhaka Metro Rail
               </h2>
               <p className="text-gray-600">
-                Our metro system offers a fast, reliable, and environmentally friendly way to navigate
-                the city. With modern infrastructure and smart technology, we're transforming how
-                people travel in Dhaka.
+                The metro is fast, reliable and good for the environment. It has modern stations and a
+                smart ticketing system, which makes daily travel easier for the people of Dhaka.
               </p>
               <div className="flex flex-wrap gap-3 mt-6">
                 <span className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full text-primary text-sm">
@@ -65,7 +64,7 @@ export default function About() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-white/70 backdrop-blur-sm rounded-xl p-4 text-center">
-                <div className="text-2xl font-bold text-primary mb-1">20+</div>
+                <div className="text-2xl font-bold text-primary mb-1">17</div>
                 <div className="text-sm text-gray-600">Stations</div>
               </div>
               <div className="bg-white/70 backdrop-blur-sm rounded-xl p-4 text-center">
@@ -89,13 +88,13 @@ export default function About() {
           </motion.div>
         </div>
 
-        {/* Features Grid */}
+        
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {[
             {
               icon: FaClock,
               title: "Operating Hours",
-              description: "8:00 AM to 8:00 PM daily",
+              description: "6:30 AM to 10:30 PM (Friday from 3 PM)",
               color: "bg-blue-100 text-blue-600"
             },
             {
@@ -127,7 +126,7 @@ export default function About() {
           ))}
         </div>
 
-        {/* Mission Statement */}
+        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -139,12 +138,11 @@ export default function About() {
               <span className="text-primary font-semibold">Our Mission</span>
             </div>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Transforming Urban Mobility
+              Our Goal
             </h2>
             <p className="text-gray-600">
-              We are committed to providing a world-class transit system that enhances the quality
-              of life for Dhaka's residents by offering safe, efficient, and sustainable
-              transportation solutions.
+              We want to give the people of Dhaka a safe, comfortable and affordable transport service.
+              The metro should save time for passengers and keep the city moving.
             </p>
           </div>
         </motion.div>

@@ -9,11 +9,11 @@ export default function Footer() {
   return (
     <footer className="bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Main Content */}
+        
         <div className="py-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Left Column */}
+          
           <div className="space-y-6">
-            {/* Contact Info */}
+            
             <div>
               <div className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full mb-4">
                 <FaMapMarkerAlt className="text-primary" />
@@ -41,7 +41,7 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Social Links */}
+            
             <div>
               <div className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full mb-4">
                 <FaGlobe className="text-primary" />
@@ -62,9 +62,9 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Right Column */}
+          
           <div className="space-y-6">
-            {/* Download App */}
+            
             <div>
               <div className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full mb-4">
                 <FaTicketAlt className="text-primary" />
@@ -96,7 +96,7 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Developer Info */}
+            
             <div>
               <div className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full mb-4">
                 <FaGlobe className="text-primary" />
@@ -137,7 +137,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Copyright */}
+        
         <div className="py-4 border-t border-gray-100">
           <p className="text-center text-sm text-gray-600">
             &copy; {new Date().getFullYear()} Metro Ticketing. All rights reserved. | Developed by{' '}

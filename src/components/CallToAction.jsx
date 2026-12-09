@@ -24,7 +24,7 @@ export default function CallToAction() {
 
   return (
     <div className="relative bg-gradient-to-br from-green-50 via-white to-primary/5 py-16 md:py-24 overflow-hidden">
-      {/* Background Decorations */}
+      
       <div className="absolute inset-0 z-0">
         <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-primary/10 to-transparent rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl" />
         <div className="absolute bottom-0 right-0 w-[32rem] h-[32rem] bg-gradient-to-tl from-primary/10 to-transparent rounded-full translate-x-1/2 translate-y-1/2 blur-3xl" />
@@ -48,7 +48,7 @@ export default function CallToAction() {
                 Ready to <span className="text-primary">Skip the Queue?</span>
               </h2>
               <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-                Experience the convenience of digital metro ticketing. Fast, secure, and hassle-free travel awaits you.
+                Buy your ticket online and travel without standing in a queue. It is quick and simple.
               </p>
             </div>
 
@@ -91,7 +91,7 @@ export default function CallToAction() {
                     <div className="flex-1 text-left">
                       <h3 className="text-xl font-bold mb-1">Rapid Pass</h3>
                       <p className="text-gray-600 text-sm">
-                        Recharge your metro rapid pass and enjoy hassle-free travel
+                        Recharge your metro card and travel without waiting in line
                       </p>
                     </div>
                     <FaArrowRight className="text-xl text-primary opacity-0 group-hover:opacity-100 transform translate-x-0 group-hover:translate-x-2 transition-all duration-200" />

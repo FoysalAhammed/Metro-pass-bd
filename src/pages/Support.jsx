@@ -5,14 +5,14 @@ import { FaHeadset, FaEnvelope, FaPhone, FaComments, FaQuestionCircle } from 're
 export default function Support() {
   return (
     <div className="relative bg-gradient-to-br from-green-50 via-white to-primary/5 min-h-screen py-16">
-      {/* Background Decorations */}
+      
       <div className="absolute inset-0 z-0">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary/10 to-transparent rounded-full translate-x-1/2 -translate-y-1/2 blur-3xl" />
         <div className="absolute bottom-0 left-0 w-[32rem] h-[32rem] bg-gradient-to-tl from-primary/10 to-transparent rounded-full -translate-x-1/2 translate-y-1/2 blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
+        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -26,11 +26,11 @@ export default function Support() {
             How Can We <span className="text-primary">Help You?</span>
           </h1>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Get in touch with our support team. We're here to help you with any questions or concerns.
+            Contact our support team if you have any question or problem.
           </p>
         </motion.div>
 
-        {/* Contact Options */}
+        
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
           {[
             {
@@ -79,7 +79,7 @@ export default function Support() {
           ))}
         </div>
 
-        {/* FAQ Section */}
+        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -93,9 +93,9 @@ export default function Support() {
             <h2 className="text-2xl font-bold text-gray-900">Frequently Asked Questions</h2>
           </div>
 
-          {/* FAQ Items */}
+          
           <div className="space-y-4">
-            {/* Add FAQ items here */}
+            
           </div>
         </motion.div>
       </div>

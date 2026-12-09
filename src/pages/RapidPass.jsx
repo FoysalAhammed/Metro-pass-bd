@@ -21,11 +21,11 @@ import NagadDialog from '../components/payments/NagadDialog';
 import QRScanner from '../components/payments/QRScanner';
 import RechargeSuccessDialog from '../components/payments/RechargeSuccessDialog';
 import RapidPassDialog from '../components/payments/RapidPassDialog';
+import MetroScene from '../components/MetroScene';
 
 const BKASH_LOGO = "https://freepnglogo.com/images/all_img/1701541855%E0%A6%AC%E0%A6%BF%E0%A6%95%E0%A6%BE%E0%A6%B6-%E0%A6%B2%E0%A6%97%E0%A7%8B.png";
-const NAGAD_LOGO = "https://nagad.com.bd/_nuxt/img/new-logo.14fe8a5.png";
+const NAGAD_LOGO = "https://download.logo.wine/logo/Nagad/Nagad-Logo.wine.png";
 
-// Add this constant for pricing info
 const PASS_TYPES = [
   {
     name: "Daily Pass",
@@ -71,7 +71,6 @@ const QUICK_AMOUNTS = [
   { value: 1000, label: '৳1000' }
 ];
 
-// Add these constants at the top
 const VALID_CARD = "12345678";
 const MOCK_USER_INFO = {
   name: "Foysal Ahammed",
@@ -81,15 +80,23 @@ const MOCK_USER_INFO = {
   status: "Active"
 };
 
-// Add this new component for the card design
+const SecurityChip = () => (
+  <div className="relative h-9 w-12 overflow-hidden rounded-md bg-gradient-to-br from-[#FFE27A] via-[#FFD700] to-[#C9A400] ring-1 ring-black/10 shadow-inner sm:h-10 sm:w-14">
+    <div className="absolute inset-1.5 rounded-sm border border-[#9C7A00]/40" />
+    <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-[#9C7A00]/30" />
+    <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-[#9C7A00]/30" />
+  </div>
+);
+
 const MetroCard = ({ cardNumber, amount }) => {
   return (
-    <div className="relative h-64 w-full perspective-1000">
-      <motion.div 
-        className="absolute inset-0 rounded-3xl shadow-2xl transform-gpu overflow-hidden"
+    <div className="relative w-full" style={{ perspective: '1000px' }}>
+      <motion.div
+        className="relative w-full transform-gpu overflow-hidden rounded-3xl shadow-2xl"
+        style={{ transformStyle: 'preserve-3d' }}
         animate={{ 
-          rotateX: [0, 2, 0],
-          rotateY: [0, 5, 0],
+          rotateX: [0, 1.5, 0],
+          rotateY: [0, 3, 0],
         }}
         transition={{
           repeat: Infinity,
@@ -97,81 +104,54 @@ const MetroCard = ({ cardNumber, amount }) => {
           ease: "easeInOut"
         }}
       >
-        {/* Card Background with Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#2E7D32] via-[#388E3C] to-[#1B5E20]">
-          {/* Top Header */}
-          <div className="h-14 bg-black/20 backdrop-blur-sm flex items-center px-6 justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-7 h-7 bg-white rounded-full" />
-              <div className="w-7 h-7 bg-white rounded-full opacity-60" />
-              <div className="w-7 h-7 bg-white rounded-full opacity-30" />
+        
+        <div className="bg-gradient-to-br from-[#2E7D32] via-[#388E3C] to-[#1B5E20]">
+          
+          <div className="flex items-center justify-between gap-3 bg-black/20 px-4 py-3 backdrop-blur-sm sm:px-6">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="h-6 w-6 rounded-full bg-white sm:h-7 sm:w-7" />
+              <div className="h-6 w-6 rounded-full bg-white opacity-60 sm:h-7 sm:w-7" />
+              <div className="h-6 w-6 rounded-full bg-white opacity-30 sm:h-7 sm:w-7" />
             </div>
-            <span className="text-white font-bold text-xl">Rapid Pass</span>
+            <span className="text-base font-bold text-white sm:text-xl">Rapid Pass</span>
           </div>
 
-          {/* Metro Illustration */}
-          <div className="h-24 relative overflow-hidden">
-            {/* Train Illustration */}
-            <div className="absolute bottom-0 left-0 right-0">
-              <div className="h-16 flex items-center">
-                <motion.div
-                  className="flex items-center"
-                  animate={{ x: ['-100%', '100%'] }}
-                  transition={{
-                    duration: 8,
-                    repeat: Infinity,
-                    ease: "linear"
-                  }}
-                >
-                  <div className="w-36 h-10 bg-white/90 rounded-lg relative flex items-center">
-                    <div className="absolute inset-y-1 left-1 w-8 bg-[#1B5E20] rounded" />
-                    <div className="absolute inset-y-1 right-1 w-8 bg-[#1B5E20] rounded" />
-                    <div className="absolute inset-x-10 inset-y-1 flex space-x-1">
-                      <div className="flex-1 bg-[#1B5E20] rounded" />
-                      <div className="flex-1 bg-[#1B5E20] rounded" />
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-              {/* Track */}
-              <div className="h-3 bg-white/10" />
-            </div>
-          </div>
+          
+          <MetroScene variant="card" duration={16} />
 
-          {/* Card Information */}
-          <div className="p-8">
-            <div className="space-y-6">
+          
+          <div className="px-4 pb-4 pt-3 sm:px-6 sm:pb-6 sm:pt-4">
+            
+            <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
+              <SecurityChip />
+              <span className="text-[10px] font-medium uppercase tracking-widest text-white/60 sm:text-xs">
+                DHK · MRT-6
+              </span>
+            </div>
+
+            <div>
+              <p className="mb-1 text-xs text-white/60 sm:text-sm">Card Number</p>
+              <p className="font-mono text-base tracking-[0.16em] text-white sm:text-xl sm:tracking-wider">
+                {cardNumber || '•••• •••• •••• ••••'}
+              </p>
+            </div>
+
+            <div className="mt-4 flex items-end justify-between gap-3 sm:mt-6">
               <div>
-                <p className="text-white/60 text-sm mb-1">Card Number</p>
-                <p className="font-mono text-xl tracking-wider text-white">
-                  {cardNumber || '•••• •••• •••• ••••'}
+                <p className="mb-1 text-xs text-white/60 sm:text-sm">Balance</p>
+                <p className="text-xl font-bold text-white sm:text-2xl">
+                  ৳ {amount || '0.00'}
                 </p>
               </div>
-              <div className="flex justify-between items-end">
-                <div>
-                  <p className="text-white/60 text-sm mb-1">Balance</p>
-                  <p className="text-2xl font-bold text-white">
-                    ৳ {amount || '0.00'}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-white/60 text-sm mb-1">Card Price</p>
-                  <p className="font-mono text-xl text-white">৳ 500</p>
-                </div>
+              <div className="text-right">
+                <p className="mb-1 text-xs text-white/60 sm:text-sm">Card Price</p>
+                <p className="font-mono text-base text-white sm:text-xl">৳ 500</p>
               </div>
             </div>
-          </div>
 
-          {/* Security Chip */}
-          <div className="absolute bottom-8 left-8">
-            <div className="w-12 h-10 bg-[#FFD700] rounded-lg rotate-90 opacity-80" />
-          </div>
-
-          {/* Card Type */}
-          <div className="absolute bottom-4 right-8">
-            <div className="flex items-center gap-2">
-              <span className="text-white/60 text-sm">Type:</span>
-              <span className="text-white font-bold">STANDARD</span>
+            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-white/60">
+              <span className="text-[10px] uppercase tracking-widest sm:text-xs">Standard</span>
+              <span className="text-[10px] sm:text-xs">Valid · Active</span>
             </div>
           </div>
         </div>
@@ -180,14 +160,13 @@ const MetroCard = ({ cardNumber, amount }) => {
   );
 };
 
-// Add this component for the user info sidebar
 const UserInfoSidebar = ({ userInfo }) => {
   return (
     <motion.div
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: 20 }}
-      className="absolute top-0 -right-80 w-72 bg-white/90 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20 p-6"
+      className="fixed right-6 top-24 z-40 hidden w-72 rounded-2xl border border-white/20 bg-white/90 p-6 shadow-xl backdrop-blur-xl md:block"
     >
       <div className="space-y-4">
         <div className="flex items-center gap-3 pb-4 border-b border-gray-200">
@@ -228,7 +207,6 @@ const UserInfoSidebar = ({ userInfo }) => {
   );
 };
 
-// First, add this component for the user info popup
 const UserInfoPopup = ({ userInfo }) => {
   return (
     <motion.div
@@ -312,19 +290,19 @@ export default function RapidPass() {
   };
 
   return (
-    <div className="relative bg-gradient-to-br from-green-50 via-white to-primary/5 min-h-screen py-16">
-      {/* Background Decorations */}
+    <div className="relative min-h-screen bg-gradient-to-br from-green-50 via-white to-primary/5 py-12 sm:py-16">
+      
       <div className="absolute inset-0 z-0">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary/10 to-transparent rounded-full translate-x-1/2 -translate-y-1/2 blur-3xl" />
         <div className="absolute bottom-0 left-0 w-[32rem] h-[32rem] bg-gradient-to-tl from-primary/10 to-transparent rounded-full -translate-x-1/2 translate-y-1/2 blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
+        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
         >
           <div className="inline-flex items-center justify-center gap-2 bg-primary/10 px-4 py-2 rounded-full mb-4">
             <FaCreditCard className="text-primary" />
@@ -334,23 +312,23 @@ export default function RapidPass() {
             Recharge Your <span className="text-primary">Rapid Pass</span>
           </h1>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Top up your metro card instantly and enjoy hassle-free travel with our secure payment options
+            Top up your metro card in a moment with our secure payment options
           </p>
         </motion.div>
 
-        {/* Main Content */}
+        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="space-y-6"
         >
-          {/* Metro Card Visual */}
+          
           <MetroCard cardNumber={cardNumber} amount={amount} />
 
-          {/* Recharge Form */}
-          <div className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl p-6 border border-white/20">
+          
+          <div className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl p-5 sm:p-6 border border-white/20">
             <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Card Number Input */}
+              
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Card Number
@@ -399,7 +377,7 @@ export default function RapidPass() {
                 </div>
               </div>
 
-              {/* Quick Recharge Amounts */}
+              
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-700">
                   Quick Recharge
@@ -424,7 +402,7 @@ export default function RapidPass() {
                 </div>
               </div>
 
-              {/* Amount Input */}
+              
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Custom Amount
@@ -446,12 +424,12 @@ export default function RapidPass() {
                 </div>
               </div>
 
-              {/* Payment Methods */}
+              
               <div className="space-y-4">
                 <label className="block text-sm font-medium text-gray-700">
                   Payment Method
                 </label>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4">
                   {[
                     { id: 'bkash', logo: BKASH_LOGO, name: 'bKash' },
                     { id: 'nagad', logo: NAGAD_LOGO, name: 'Nagad' },
@@ -484,7 +462,7 @@ export default function RapidPass() {
                 </div>
               </div>
 
-              {/* Submit Button */}
+              
               <motion.button
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
@@ -498,8 +476,8 @@ export default function RapidPass() {
             </form>
           </div>
 
-          {/* Apply for New Card Section */}
-          <div className="bg-white/80 backdrop-blur-xl rounded-3xl p-8 border border-white/20 text-center">
+          
+          <div className="bg-white/80 backdrop-blur-xl rounded-3xl p-5 sm:p-8 border border-white/20 text-center">
             <div className="text-center mb-8">
               <div className="inline-flex items-center justify-center gap-2 bg-primary/10 px-4 py-2 rounded-full mb-4">
                 <FaCreditCard className="text-primary" />
@@ -507,7 +485,7 @@ export default function RapidPass() {
               </div>
             </div>
 
-            {/* Pass Types Grid */}
+            
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8">
               {PASS_TYPES.map((pass) => (
                 <motion.div
@@ -537,7 +515,7 @@ export default function RapidPass() {
               ))}
             </div>
 
-            {/* Apply Button */}
+            
             <div className="text-center px-4 sm:px-0">
               <motion.button
                 whileHover={{ y: -2 }}
@@ -559,7 +537,7 @@ export default function RapidPass() {
         </motion.div>
       </div>
 
-      {/* Payment Dialogs */}
+      
       <BkashDialog 
         isOpen={showPaymentDialog && selectedPayment === 'bkash'} 
         onClose={() => setShowPaymentDialog(false)}
@@ -578,12 +556,11 @@ export default function RapidPass() {
         onSuccess={handlePaymentSuccess}
       />
 
-      {/* Success Dialog */}
+      
       <RechargeSuccessDialog
         isOpen={showSuccessDialog}
         onClose={() => {
           setShowSuccessDialog(false);
-          // Reset form
           setCardNumber('');
           setAmount('');
           setSelectedPayment('');
@@ -594,17 +571,16 @@ export default function RapidPass() {
         cardNumber={cardNumber}
       />
 
-      {/* Add RapidPass Dialog */}
+      
       <RapidPassDialog
         isOpen={showApplyDialog}
         onClose={() => setShowApplyDialog(false)}
         onSuccess={() => {
           setShowApplyDialog(false);
-          // You can add a success message or redirect here
         }}
       />
 
-      {/* Add the user info sidebar with AnimatePresence */}
+      
       <AnimatePresence>
         {showUserInfo && userInfo && (
           <UserInfoSidebar userInfo={userInfo} />

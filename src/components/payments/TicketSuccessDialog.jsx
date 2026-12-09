@@ -5,7 +5,7 @@ import QRCode from 'react-qr-code';
 import RapidPassDialog from './RapidPassDialog';
 
 export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
-  const [timeLeft, setTimeLeft] = useState(30 * 60); // 30 minutes in seconds
+  const [timeLeft, setTimeLeft] = useState(30 * 60);
   const [showRapidPassDialog, setShowRapidPassDialog] = useState(false);
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
           onClick={(e) => e.stopPropagation()}
           className="bg-white w-full max-w-5xl rounded-3xl overflow-hidden my-4 sm:my-8"
         >
-          {/* Header */}
+          
           <div className="bg-primary p-4 sm:p-6 text-white text-center relative">
             <button 
               onClick={onClose}
@@ -76,7 +76,7 @@ export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
           </div>
 
           <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-            {/* QR Code Section */}
+            
             <div className="space-y-6">
               <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-100">
                 <div className="flex justify-center mb-4">
@@ -91,7 +91,7 @@ export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
                   </div>
                 </div>
                 
-                {/* Timer */}
+                
                 <div className="text-center mb-4">
                   <p className="text-sm text-gray-600 mb-1">QR Code expires in</p>
                   <div className="text-xl sm:text-2xl font-bold text-primary">
@@ -99,7 +99,7 @@ export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
                   </div>
                 </div>
 
-                {/* Download Button */}
+                
                 <motion.button
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
@@ -119,7 +119,7 @@ export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
               </div>
             </div>
 
-            {/* Ticket Details Section */}
+            
             <div className="space-y-4">
               <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-4">
                 Ticket Details
@@ -190,7 +190,6 @@ export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
         onClose={() => setShowRapidPassDialog(false)}
         onSuccess={() => {
           setShowRapidPassDialog(false);
-          // You can add additional success handling here
         }}
       />
     </AnimatePresence>

@@ -23,4 +23,7 @@ yarn-error.log*
 
 # IDE
 .vscode/
-.idea/ 
+.idea/
+
+# Local agent settings
+.commandcode/

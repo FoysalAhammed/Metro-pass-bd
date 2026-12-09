@@ -13,7 +13,6 @@ export function calculateFare(start, destination) {
   const endIndex = stations.indexOf(destination);
   const stationCount = Math.abs(endIndex - startIndex);
   
-  // Base fare is 20 tk, plus 5 tk per station
   return Math.max(20, 20 + (stationCount * 5));
 }
 
@@ -24,6 +23,5 @@ export function calculateTime(start, destination) {
   const endIndex = stations.indexOf(destination);
   const stationCount = Math.abs(endIndex - startIndex);
   
-  // Assume 3 minutes per station
   return stationCount * 3;
 } 

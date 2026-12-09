@@ -44,8 +44,6 @@ export default function QRScanner({ isOpen, onClose, onSuccess }) {
       setStream(mediaStream);
       setPermissionStatus('granted');
       
-      // Here you would typically initialize a QR code scanner library
-      // For example: using zxing-js/library or jsQR
       
     } catch (error) {
       console.error('Error accessing camera:', error);

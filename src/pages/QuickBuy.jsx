@@ -8,7 +8,7 @@ import QRScanner from '../components/payments/QRScanner';
 import TicketSuccessDialog from '../components/payments/TicketSuccessDialog';
 
 const BKASH_LOGO = "https://freepnglogo.com/images/all_img/1701541855%E0%A6%AC%E0%A6%BF%E0%A6%95%E0%A6%BE%E0%A6%B6-%E0%A6%B2%E0%A6%97%E0%A7%8B.png";
-const NAGAD_LOGO = 'https://nagad.com.bd/_nuxt/img/new-logo.14fe8a5.png';
+const NAGAD_LOGO = 'https://download.logo.wine/logo/Nagad/Nagad-Logo.wine.png';
 
 export default function QuickBuy() {
   const [start, setStart] = useState('');
@@ -59,13 +59,13 @@ export default function QuickBuy() {
       <div className="relative max-w-xl mx-auto px-4">
         <div className="bg-white/70 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-xl shadow-black/5">
           <div className="space-y-6">
-            {/* Title */}
+            
             <div className="text-center">
               <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Quick Buy Ticket</h2>
               <p className="text-gray-500 mt-2">Purchase your metro ticket instantly</p>
             </div>
 
-            {/* Station Selection */}
+            
             <div className="space-y-4">
               <StationSelector
                 label="From Station"
@@ -81,7 +81,7 @@ export default function QuickBuy() {
               />
             </div>
 
-            {/* Fare & Time Info */}
+            
             {fare && time && (
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-white/70 backdrop-blur rounded-xl p-4 border-2 border-gray-100">
@@ -101,7 +101,7 @@ export default function QuickBuy() {
               </div>
             )}
 
-            {/* Payment Methods */}
+            
             <div className="space-y-4">
               <h3 className="text-base sm:text-lg font-semibold text-gray-700 flex items-center gap-2">
                 <FaWallet className="text-primary" />
@@ -148,7 +148,7 @@ export default function QuickBuy() {
               </div>
             </div>
 
-            {/* Purchase Button */}
+            
             <button
               onClick={handlePayment}
               disabled={!start || !destination || !selectedPayment}
@@ -166,7 +166,7 @@ export default function QuickBuy() {
         </div>
       </div>
 
-      {/* Payment Dialogs */}
+      
       <BkashDialog 
         isOpen={showBkash}
         onClose={() => setShowBkash(false)}

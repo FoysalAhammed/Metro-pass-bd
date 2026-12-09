@@ -15,7 +15,6 @@ export default function RapidPassDialog({ isOpen, onClose, onSuccess }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Here you would typically send the data to your backend
     onSuccess();
   };
 
@@ -44,7 +43,7 @@ export default function RapidPassDialog({ isOpen, onClose, onSuccess }) {
           onClick={(e) => e.stopPropagation()}
           className="bg-white w-full max-w-2xl rounded-3xl overflow-hidden my-4 sm:my-8"
         >
-          {/* Header */}
+          
           <div className="bg-primary p-4 sm:p-6 text-white text-center relative">
             <button 
               onClick={onClose}
@@ -57,15 +56,15 @@ export default function RapidPassDialog({ isOpen, onClose, onSuccess }) {
             <p className="text-white/80 text-sm sm:text-base">Fill in your details to get started</p>
           </div>
 
-          {/* Form */}
+          
           <div className="p-6">
             <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Personal Information */}
+              
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-gray-900">Personal Information</h3>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Full Name */}
+                  
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
                     <input
@@ -77,7 +76,7 @@ export default function RapidPassDialog({ isOpen, onClose, onSuccess }) {
                     />
                   </div>
 
-                  {/* NID Number */}
+                  
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">NID Number</label>
                     <input
@@ -89,7 +88,7 @@ export default function RapidPassDialog({ isOpen, onClose, onSuccess }) {
                     />
                   </div>
 
-                  {/* Phone */}
+                  
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
                     <input
@@ -101,7 +100,7 @@ export default function RapidPassDialog({ isOpen, onClose, onSuccess }) {
                     />
                   </div>
 
-                  {/* Email */}
+                  
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
                     <input
@@ -114,7 +113,7 @@ export default function RapidPassDialog({ isOpen, onClose, onSuccess }) {
                   </div>
                 </div>
 
-                {/* Photo Upload */}
+                
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Photo</label>
                   <div className="flex items-center gap-4">
@@ -147,7 +146,7 @@ export default function RapidPassDialog({ isOpen, onClose, onSuccess }) {
                   </div>
                 </div>
 
-                {/* Address */}
+                
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
                   <textarea
@@ -159,7 +158,7 @@ export default function RapidPassDialog({ isOpen, onClose, onSuccess }) {
                   />
                 </div>
 
-                {/* Emergency Contact */}
+                
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Emergency Contact</label>
                   <input
@@ -172,7 +171,7 @@ export default function RapidPassDialog({ isOpen, onClose, onSuccess }) {
                 </div>
               </div>
 
-              {/* Submit Button */}
+              
               <motion.button
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}

@@ -8,7 +8,7 @@ import QRScanner from './payments/QRScanner';
 import TicketSuccessDialog from './payments/TicketSuccessDialog';
 
 const BKASH_LOGO = "https://freepnglogo.com/images/all_img/1701541855%E0%A6%AC%E0%A6%BF%E0%A6%95%E0%A6%BE%E0%A6%B6-%E0%A6%B2%E0%A6%97%E0%A7%8B.png";
-const NAGAD_LOGO = 'https://nagad.com.bd/_nuxt/img/new-logo.14fe8a5.png';
+const NAGAD_LOGO = 'https://download.logo.wine/logo/Nagad/Nagad-Logo.wine.png';
 
 function StationOption({ station, isSelected, onClick }) {
   return (
@@ -80,15 +80,15 @@ export default function QuickBuySection() {
   };
 
   return (
-    <div id="quick-buy-section" className="relative bg-gradient-to-br from-green-50 via-white to-primary/5 py-24">
-      {/* Background Decorations */}
+    <div id="quick-buy-section" className="relative bg-gradient-to-br from-green-50 via-white to-primary/5 py-16 sm:py-24">
+      
       <div className="absolute inset-0 z-0">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary/10 to-transparent rounded-full translate-x-1/2 -translate-y-1/2 blur-3xl" />
         <div className="absolute bottom-0 left-0 w-[32rem] h-[32rem] bg-gradient-to-tl from-primary/10 to-transparent rounded-full -translate-x-1/2 translate-y-1/2 blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Title Section */}
+        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -99,24 +99,24 @@ export default function QuickBuySection() {
             <FaTicketAlt className="text-primary" />
             <span className="text-primary font-semibold">Quick Buy</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl mb-4">
             Get Your <span className="text-primary">Ticket Now</span>
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Experience hassle-free metro travel with our simple digital ticketing process
+            Buy your metro ticket online in a few simple steps
           </p>
         </motion.div>
 
-        {/* Main Card */}
+        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-white/80 backdrop-blur-xl rounded-3xl p-8 shadow-xl shadow-black/5 border border-white"
+          className="rounded-3xl border border-white bg-white/80 p-5 shadow-xl shadow-black/5 backdrop-blur-xl sm:p-8"
         >
-          {/* Station Selection */}
+          
           <div className="space-y-6">
-            {/* From Station */}
+            
             <div>
               <label className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 rounded-full mb-3">
                 <FaTrain className="text-primary" />
@@ -179,7 +179,7 @@ export default function QuickBuySection() {
               </div>
             </div>
 
-            {/* To Station - Similar update */}
+            
             <div>
               <label className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 rounded-full mb-3">
                 <FaTrain className="text-primary" />
@@ -242,7 +242,7 @@ export default function QuickBuySection() {
               </div>
             </div>
 
-            {/* Fare & Time Info */}
+            
             {fare && time && (
               <motion.div
                 initial={{ opacity: 0 }}
@@ -266,7 +266,7 @@ export default function QuickBuySection() {
               </motion.div>
             )}
 
-            {/* Payment Methods */}
+            
             <div className="space-y-4 mt-6">
               <label className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 rounded-full">
                 <FaWallet className="text-primary" />
@@ -304,7 +304,7 @@ export default function QuickBuySection() {
               </div>
             </div>
 
-            {/* Purchase Button */}
+            
             <motion.button
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
@@ -326,7 +326,7 @@ export default function QuickBuySection() {
         </motion.div>
       </div>
 
-      {/* Payment Dialogs */}
+      
       <BkashDialog 
         isOpen={showBkash}
         onClose={() => setShowBkash(false)}
