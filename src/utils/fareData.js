@@ -24,4 +24,21 @@ export function calculateTime(start, destination) {
   const stationCount = Math.abs(endIndex - startIndex);
   
   return stationCount * 3;
-} 
+}
+
+export const MAX_TICKETS_PER_ORDER = 4;
+export const CHILD_FARE_RATE = 0.5;
+
+export function calculateChildFare(start, destination) {
+  const fare = calculateFare(start, destination);
+  return fare === null ? null : Math.round(fare * CHILD_FARE_RATE);
+}
+
+export function calculateTotalFare(start, destination, adults = 1, children = 0) {
+  const adultFare = calculateFare(start, destination);
+  const childFare = calculateChildFare(start, destination);
+
+  if (adultFare === null) return null;
+
+  return adultFare * adults + childFare * children;
+}

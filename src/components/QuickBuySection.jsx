@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTrain, FaClock, FaTicketAlt, FaWallet, FaQrcode, FaChevronDown } from 'react-icons/fa';
-import { calculateFare, calculateTime, stations } from '../utils/fareData';
+import { FaTrain, FaClock, FaTicketAlt, FaWallet, FaQrcode, FaChevronDown, FaShieldAlt, FaExchangeAlt } from 'react-icons/fa';
+import { calculateFare, calculateChildFare, calculateTotalFare, calculateTime, stations, MAX_TICKETS_PER_ORDER } from '../utils/fareData';
+import PassengerSelector from './PassengerSelector';
+import TurnstileWidget from './TurnstileWidget';
 import BkashDialog from './payments/BkashDialog';
 import NagadDialog from './payments/NagadDialog';
 import QRScanner from './payments/QRScanner';
@@ -39,7 +41,13 @@ function StationOption({ station, isSelected, onClick }) {
 export default function QuickBuySection() {
   const [start, setStart] = useState('');
   const [destination, setDestination] = useState('');
-  const [fare, setFare] = useState(null);
+  const [adults, setAdults] = useState(1);
+  const [children, setChildren] = useState(0);
+  const [hasReturn, setHasReturn] = useState(false);
+  const [returnAdults, setReturnAdults] = useState(1);
+  const [returnChildren, setReturnChildren] = useState(0);
+  const [adultFare, setAdultFare] = useState(null);
+  const [childFare, setChildFare] = useState(null);
   const [time, setTime] = useState(null);
   const [selectedPayment, setSelectedPayment] = useState('');
   const [showBkash, setShowBkash] = useState(false);
@@ -48,14 +56,41 @@ export default function QuickBuySection() {
   const [isFromOpen, setIsFromOpen] = useState(false);
   const [isToOpen, setIsToOpen] = useState(false);
   const [showTicketSuccess, setShowTicketSuccess] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState(null);
 
   useEffect(() => {
-    setFare(calculateFare(start, destination));
+    setAdultFare(calculateFare(start, destination));
+    setChildFare(calculateChildFare(start, destination));
     setTime(calculateTime(start, destination));
   }, [start, destination]);
 
+  const outboundFare = calculateTotalFare(start, destination, adults, children);
+  const returnFare = calculateTotalFare(start, destination, returnAdults, returnChildren);
+  const totalFare = outboundFare === null ? null : outboundFare + (hasReturn ? returnFare : 0);
+
+  const handleAdultsChange = (count) => {
+    const nextChildren = Math.min(children, MAX_TICKETS_PER_ORDER - count);
+    setAdults(count);
+    setChildren(nextChildren);
+    setReturnAdults((prev) => Math.min(prev, count));
+    setReturnChildren((prev) => Math.min(prev, nextChildren));
+  };
+
+  const handleChildrenChange = (count) => {
+    setChildren(count);
+    setReturnChildren((prev) => Math.min(prev, count));
+  };
+
+  const handleReturnToggle = () => {
+    if (!hasReturn) {
+      setReturnAdults(adults);
+      setReturnChildren(children);
+    }
+    setHasReturn(!hasReturn);
+  };
+
   const handlePayment = () => {
-    if (!start || !destination || !selectedPayment) return;
+    if (!start || !destination || !selectedPayment || !turnstileToken) return;
 
     switch (selectedPayment) {
       case 'bkash':
@@ -243,7 +278,70 @@ export default function QuickBuySection() {
             </div>
 
             
-            {fare && time && (
+            <PassengerSelector
+              adults={adults}
+              children={children}
+              onSelectAdults={handleAdultsChange}
+              onSelectChildren={handleChildrenChange}
+              emptyChildrenHint={`${MAX_TICKETS_PER_ORDER} passengers selected. Pick fewer persons to add children tickets.`}
+            />
+
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 rounded-full">
+                  <FaExchangeAlt className="text-primary" />
+                  <span className="text-sm font-medium text-gray-700">Return Ticket</span>
+                </label>
+                <span className="text-xs text-gray-500">Optional</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setHasReturn(false)}
+                  className={`
+                    py-3 rounded-xl border-2 font-medium transition-all duration-200
+                    ${!hasReturn
+                      ? 'border-primary bg-primary/5 text-primary shadow-lg shadow-primary/10'
+                      : 'border-gray-200 text-gray-700 hover:border-primary/50 hover:shadow-md'
+                    }
+                  `}
+                >
+                  One Way
+                </motion.button>
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={handleReturnToggle}
+                  className={`
+                    py-3 rounded-xl border-2 font-medium transition-all duration-200
+                    ${hasReturn
+                      ? 'border-primary bg-primary/5 text-primary shadow-lg shadow-primary/10'
+                      : 'border-gray-200 text-gray-700 hover:border-primary/50 hover:shadow-md'
+                    }
+                  `}
+                >
+                  Return
+                </motion.button>
+              </div>
+
+              {hasReturn && (
+                <PassengerSelector
+                  adults={returnAdults}
+                  children={returnChildren}
+                  onSelectAdults={setReturnAdults}
+                  onSelectChildren={setReturnChildren}
+                  maxAdults={adults}
+                  maxChildren={children}
+                  title="Return Passengers"
+                  helperText="Return tickets can be fewer than going tickets"
+                />
+              )}
+            </div>
+
+            {totalFare !== null && time !== null && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -252,9 +350,21 @@ export default function QuickBuySection() {
                 <div className="bg-primary/5 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <FaTicketAlt className="text-primary" />
-                    <span className="text-sm font-medium text-gray-600">Fare</span>
+                    <span className="text-sm font-medium text-gray-600">Total Fare</span>
                   </div>
-                  <div className="text-2xl font-bold text-gray-900">৳ {fare}</div>
+                  <div className="text-2xl font-bold text-gray-900">৳ {totalFare}</div>
+                  <div className="mt-1 space-y-0.5 text-xs text-gray-500">
+                    <p>
+                      Going: {adults} adult{adults > 1 ? 's' : ''} × ৳{adultFare}
+                      {children > 0 && ` + ${children} child${children > 1 ? 'ren' : ''} × ৳${childFare}`}
+                    </p>
+                    {hasReturn && (
+                      <p>
+                        Return: {returnAdults} adult{returnAdults > 1 ? 's' : ''} × ৳{adultFare}
+                        {returnChildren > 0 && ` + ${returnChildren} child${returnChildren > 1 ? 'ren' : ''} × ৳${childFare}`}
+                      </p>
+                    )}
+                  </div>
                 </div>
                 <div className="bg-primary/5 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
@@ -305,15 +415,38 @@ export default function QuickBuySection() {
             </div>
 
             
+            {start && destination && selectedPayment && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="rounded-xl border-2 border-gray-200 bg-white p-4 space-y-3"
+              >
+                <div className="flex items-center gap-2">
+                  <FaShieldAlt className="text-primary" />
+                  <span className="text-sm font-medium text-gray-700">Security Check</span>
+                </div>
+                <TurnstileWidget
+                  onVerify={(token) => setTurnstileToken(token)}
+                  onExpire={() => setTurnstileToken(null)}
+                  onError={() => setTurnstileToken(null)}
+                />
+                <p className="text-xs text-gray-500 text-center">
+                  {turnstileToken
+                    ? 'Verification complete. You can now purchase your ticket.'
+                    : 'Complete the Cloudflare check to enable the purchase button.'}
+                </p>
+              </motion.div>
+            )}
+
             <motion.button
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               onClick={handlePayment}
-              disabled={!start || !destination || !selectedPayment}
+              disabled={!start || !destination || !selectedPayment || !turnstileToken}
               className={`
                 w-full mt-8 bg-primary text-white py-4 rounded-xl font-medium
                 flex items-center justify-center gap-2
-                ${(!start || !destination || !selectedPayment)
+                ${(!start || !destination || !selectedPayment || !turnstileToken)
                   ? 'opacity-50 cursor-not-allowed'
                   : 'hover:bg-primary/90 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30'}
                 transition-all duration-200
@@ -330,13 +463,13 @@ export default function QuickBuySection() {
       <BkashDialog 
         isOpen={showBkash}
         onClose={() => setShowBkash(false)}
-        amount={fare}
+        amount={totalFare}
         onSuccess={handlePaymentSuccess}
       />
       <NagadDialog 
         isOpen={showNagad}
         onClose={() => setShowNagad(false)}
-        amount={fare}
+        amount={totalFare}
         onSuccess={handlePaymentSuccess}
       />
       <QRScanner 
@@ -351,12 +484,27 @@ export default function QuickBuySection() {
           setStart('');
           setDestination('');
           setSelectedPayment('');
+          setAdults(1);
+          setChildren(0);
+          setHasReturn(false);
+          setReturnAdults(1);
+          setReturnChildren(0);
+          setTurnstileToken(null);
         }}
         ticketData={{
           ticketId: Math.random().toString(36).substr(2, 9).toUpperCase(),
           from: start,
           to: destination,
-          fare: fare,
+          adults: adults,
+          children: children,
+          returnEnabled: hasReturn,
+          returnAdults: returnAdults,
+          returnChildren: returnChildren,
+          adultFare: adultFare,
+          childFare: childFare,
+          outboundFare: outboundFare,
+          returnFare: hasReturn ? returnFare : 0,
+          fare: totalFare,
           purchaseTime: new Date().toISOString()
         }}
       />

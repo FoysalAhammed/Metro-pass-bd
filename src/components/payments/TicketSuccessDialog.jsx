@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTimes, FaDownload, FaQrcode, FaClock, FaMapMarkedAlt, FaTicketAlt, FaIdCard } from 'react-icons/fa';
+import { FaTimes, FaDownload, FaQrcode, FaClock, FaMapMarkedAlt, FaTicketAlt, FaIdCard, FaUsers, FaExchangeAlt } from 'react-icons/fa';
 import QRCode from 'react-qr-code';
 import RapidPassDialog from './RapidPassDialog';
 
@@ -31,6 +31,44 @@ export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
   };
 
   if (!isOpen) return null;
+
+  const returnEnabled = Boolean(ticketData.returnEnabled);
+  const outboundTickets = (ticketData.adults || 0) + (ticketData.children || 0);
+  const returnTickets = returnEnabled ? (ticketData.returnAdults || 0) + (ticketData.returnChildren || 0) : 0;
+  const totalTickets = outboundTickets + returnTickets;
+
+  const passengerLabel = `${ticketData.adults} adult${ticketData.adults > 1 ? 's' : ''}${
+    ticketData.children > 0
+      ? ` + ${ticketData.children} child${ticketData.children > 1 ? 'ren' : ''}`
+      : ''
+  }`;
+
+  const returnPassengerLabel = `${ticketData.returnAdults} adult${ticketData.returnAdults > 1 ? 's' : ''}${
+    ticketData.returnChildren > 0
+      ? ` + ${ticketData.returnChildren} child${ticketData.returnChildren > 1 ? 'ren' : ''}`
+      : ''
+  }`;
+
+  const fareParts = [
+    `Going: ${ticketData.adults} adult${ticketData.adults > 1 ? 's' : ''} × ৳${ticketData.adultFare}${
+      ticketData.children > 0
+        ? ` + ${ticketData.children} child${ticketData.children > 1 ? 'ren' : ''} × ৳${ticketData.childFare}`
+        : ''
+    }`,
+  ];
+
+  if (returnEnabled) {
+    fareParts.push(
+      `Return: ${ticketData.returnAdults} adult${ticketData.returnAdults > 1 ? 's' : ''} × ৳${ticketData.adultFare}${
+        ticketData.returnChildren > 0
+          ? ` + ${ticketData.returnChildren} child${ticketData.returnChildren > 1 ? 'ren' : ''} × ৳${ticketData.childFare}`
+          : ''
+      }`
+    );
+  }
+
+  const fareNote = fareParts.join(' · ');
+  const showFareNote = returnEnabled || ticketData.children > 0;
 
   const handleDownload = () => {
     const canvas = document.getElementById('ticket-qr');
@@ -72,7 +110,9 @@ export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
             </button>
             <FaTicketAlt className="text-3xl sm:text-4xl mx-auto mb-2" />
             <h2 className="text-xl sm:text-2xl font-bold">Ticket Generated!</h2>
-            <p className="text-white/80 text-sm sm:text-base">Valid for single journey</p>
+            <p className="text-white/80 text-sm sm:text-base">
+              {returnEnabled ? 'Going and return journey' : 'Valid for single journey'} · {totalTickets} ticket{totalTickets > 1 ? 's' : ''}
+            </p>
           </div>
 
           <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
@@ -131,10 +171,30 @@ export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
                   label: "Journey",
                   value: `${ticketData.from} → ${ticketData.to}`
                 },
+                ...(returnEnabled
+                  ? [{
+                      icon: FaExchangeAlt,
+                      label: "Return Journey",
+                      value: `${ticketData.to} → ${ticketData.from}`
+                    }]
+                  : []),
+                {
+                  icon: FaUsers,
+                  label: returnEnabled ? "Going Passengers" : "Passengers",
+                  value: passengerLabel
+                },
+                ...(returnEnabled
+                  ? [{
+                      icon: FaUsers,
+                      label: "Return Passengers",
+                      value: returnPassengerLabel
+                    }]
+                  : []),
                 {
                   icon: FaTicketAlt,
-                  label: "Fare",
-                  value: `৳${ticketData.fare}`
+                  label: "Total Fare",
+                  value: `৳${ticketData.fare}`,
+                  note: showFareNote ? fareNote : null
                 },
                 {
                   icon: FaClock,
@@ -152,6 +212,9 @@ export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
                   <div>
                     <p className="text-xs sm:text-sm text-gray-500">{item.label}</p>
                     <p className="font-medium text-gray-900 text-base sm:text-lg">{item.value}</p>
+                    {item.note && (
+                      <p className="text-xs text-gray-500">{item.note}</p>
+                    )}
                   </div>
                 </div>
               ))}
@@ -161,7 +224,7 @@ export default function TicketSuccessDialog({ isOpen, onClose, ticketData }) {
                   Important Notes:
                 </h4>
                 <ul className="text-xs sm:text-sm text-gray-600 space-y-1.5 sm:space-y-2">
-                  <li>• This ticket is valid for a single journey only</li>
+                  <li>• {returnEnabled ? 'This ticket covers the going and return journey' : 'This ticket is valid for a single journey only'}</li>
                   <li>• Please keep the QR code ready for scanning at gates</li>
                   <li>• Ticket is non-transferable and non-refundable</li>
                 </ul>

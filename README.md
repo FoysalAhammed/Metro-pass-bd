@@ -44,6 +44,23 @@ npm run preview
 MRT Line 6 data follows the published timetable. Line 1, Line 5 North and Line 5 South are
 under construction, so their station positions are approximate and may change later.
 
+## Cloudflare Turnstile
+
+The ticket purchase form loads a Turnstile check once the stations and payment method are
+selected. The Purchase Ticket button stays disabled until the check passes.
+
+By default the app uses Cloudflare's test site key `1x00000000000000000000AA`, so the check
+always passes in local development and demos. For production, copy `.env.example` to `.env`
+and set your own site key:
+
+```bash
+VITE_TURNSTILE_SITE_KEY=your-site-key
+```
+
+This is a static frontend, so the token is only checked in the browser. For real bot
+protection you also need to send the token to a server and verify it with the secret key
+against `https://challenges.cloudflare.com/turnstile/v0/siteverify`.
+
 ## Developer
 
 Foysal Ahammed
